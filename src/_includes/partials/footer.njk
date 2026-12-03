@@ -1,0 +1,19 @@
+<footer class="site-footer">
+  <div class="inner">
+    <p class="site-footer_bye">Dahan-dahan sa pag-uwi.</p>
+    <p class="site-footer_thanks">Salamat sa pagdaan sa {{ site.name }}. Balik ka, ha! Nandine laang kami sa kanto.</p>
+
+    <ul class="site-footer_nav">
+      {% for item in site.nav %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}
+    </ul>
+
+    <div class="site-footer_bottom">
+      <p>© {% year %} {{ site.name }} · {{ site.tagline }}</p>
+      <ul class="socials" aria-label="Social media">
+        {% for s in site.socials %}
+          <li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.label }}<span class="sr-only"> (bubukas sa bagong tab)</span></a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</footer>

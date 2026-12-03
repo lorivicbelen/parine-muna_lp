@@ -1,0 +1,34 @@
+[
+  {
+    "id": "umaga",
+    "time": "6:00 AM",
+    "name": "Umaga",
+    "line": "Bukas na ang pinto at mainit pa ang pandesal. Tahimik pa ang kalye — ikaw laang at ang barako. Parine na!",
+    "sky": "#F8EEDF",
+    "cats": [
+      "kape",
+      "tinapay"
+    ]
+  },
+  {
+    "id": "tanghali",
+    "time": "12:00 NN",
+    "name": "Tanghali",
+    "line": "Ang init ga? Palamig muna — may sago, may gulaman, may lilim.",
+    "sky": "#F3DFC3",
+    "cats": [
+      "palamig"
+    ]
+  },
+  {
+    "id": "hapon",
+    "time": "3:00 PM",
+    "name": "Hapon",
+    "line": "Oras na ng merienda. Tsaa na tsaa ire — hindi milktea, ha — at kakanin mula kay Aling Nena.",
+    "sky": "#ECD3AE",
+    "cats": [
+      "tsaa"
+    ],
+    "kakanin": true
+  }
+]

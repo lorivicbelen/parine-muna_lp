@@ -1,0 +1,232 @@
+---
+layout: layouts/base.njk
+pageClass: home
+title: Home
+
+hero:
+  title: Parine <em>muna't</em> ta' magkape.
+  subtitle: Isang maliit na kapehan sa tahimik na kanto ng Batangas. Walang nagmamadali dine — maupo ka muna, may barako, may kakanin, may kwentuhan. Ganire laang kami, ala eh.
+
+kapitbahay:
+  - { name: Aling Nena, role: Kakanin, initial: N, text: "Siya ang gumagawa ng bibingka at sapin-sapin tuwing madaling-araw. Ala eh, ubos agad pagsapit ng hapon." }
+  - { name: Mang Ben, role: Panaderya sa tapat, initial: B, text: "Ang pandesal namin ay galing sa pugon niya sa tapat. Amoy na amoy pagbukas ng pinto, ala eh!" }
+  - { name: Muning, role: Pusa ng kanto, initial: M, text: "Laging tulog sa bench sa labas. Hindi naman namin siya pusa — pero gay'on na rin." }
+
+salita:
+  - { word: dine, meaning: dito }
+  - { word: ire, meaning: ito }
+  - { word: ga, meaning: ba }
+  - { word: ganire, meaning: ganito }
+  - { word: "gay'on", meaning: ganoon }
+  - { word: laang, meaning: lang }
+  - { word: ala eh!, meaning: "ay naku!" }
+
+gabi:
+  - { title: String lights at halaman, text: "Sa labas, sa ilalim ng puno — mga mesa, bumbilya, at hangin ng gabi. Mainam, ala eh." }
+  - { title: Sikwate at salabat, text: "Pampainit sa malamig na gabi. Bagay sa biko o panutsa — gay'on nga!" }
+  - { title: Tahimik laang, text: "Walang malakas na tugtog dine. Kwentuhan, kuliglig, at tunog ng tasa laang." }
+---
+{% import "partials/icons.njk" as icons %}
+
+{# ============ SIMULA (hero) ============ #}
+<section class="simula" id="simula" aria-labelledby="simula-title">
+  <div class="inner simula_text">
+    <p class="greeting" data-greeting data-soft>
+      {{ icons.icon("sun") }}<span class="greeting_text">Magandang araw!</span>
+    </p>
+    <h1 class="simula_ttl" id="simula-title" data-soft>{{ hero.title | safe }}</h1>
+    <p class="simula_sub" data-soft>{{ hero.subtitle }}</p>
+    <div class="simula_actions" data-soft>
+      <a class="btn" href="#menu"><span>Ano ga ang meron?</span>{{ icons.icon("arrow") }}</a>
+      <a class="btn btn--quiet" href="#pumarine"><span>Pumarine ka</span></a>
+    </div>
+  </div>
+
+  <div class="simula_scene" data-soft>
+    {% include "partials/kanto.njk" %}
+  </div>
+</section>
+
+
+{# ============ KWENTO ============ #}
+<section class="kwento" id="kwento" aria-labelledby="kwento-title">
+  <div class="inner kwento_grid">
+    <div class="kwento_copy">
+      <p class="note" data-soft>ano ga ang “parine”?</p>
+      <h2 class="ttl" id="kwento-title" data-soft>Sa Batangas, ang “pumunta ka dito” ay <em>“pumarine ka.”</em></h2>
+      <p class="lead" data-soft>Iyan ang tawag ng mga lola sa kanto kapag may dumaraan: <i>“Parine muna!”</i> — huminto ka muna, maupo, ta' magkape.</p>
+      <p class="lead" data-soft>Kung napadaan ka laang sa bayan, parine ka muna. Hindi ka customer dine — kapitbahay ka. <i>Gay'on nga!</i></p>
+
+      <div class="salita" data-soft>
+        <h3 class="salita_ttl">Batangueño, sa madaling salita</h3>
+        <dl class="salita_list">
+          {% for s in salita %}<div class="salita_item"><dt>{{ s.word }}</dt><dd>{{ s.meaning }}</dd></div>{% endfor %}
+        </dl>
+      </div>
+    </div>
+
+    <div class="kapitbahay">
+      <h3 class="kapitbahay_ttl" data-soft>Mga kapitbahay namin dine</h3>
+      <ul class="kapitbahay_list">
+        {% for k in kapitbahay %}
+        <li class="neighbor" data-soft>
+          <span class="neighbor_face" aria-hidden="true">{{ k.initial }}</span>
+          <div>
+            <p class="neighbor_name">{{ k.name }} <span>· {{ k.role }}</span></p>
+            <p class="neighbor_text">{{ k.text }}</p>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+{# ============ BUONG ARAW (menu by time of day) ============ #}
+<section class="menu" id="menu" aria-labelledby="menu-title">
+  <div class="inner menu_head">
+    <p class="note" data-soft>ang menu</p>
+    <h2 class="ttl" id="menu-title" data-soft>Buong araw <em>sa kanto</em></h2>
+    <p class="lead" data-soft>Iba-iba ang hinahanap mo sa bawat oras, kaya ganire namin inayos ang menu.</p>
+    <p class="pin-note" data-soft>P.S. walang matcha at milktea dine. Puro atin, ala eh! ♡</p>
+  </div>
+
+  {% for block in araw %}
+  <section class="oras" id="{{ block.id }}" data-sky="{{ block.sky }}" style="--sky: {{ block.sky }}" aria-labelledby="oras-{{ block.id }}">
+    <div class="inner oras_grid">
+      <header class="oras_head">
+        <svg class="sunpath" viewBox="0 0 120 64" aria-hidden="true">
+          <path d="M8 58a52 52 0 0 1 104 0" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/>
+          <path d="M2 58h116" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          {% set angle = [160, 90, 40][loop.index0] %}
+          <circle class="sunpath_sun" r="8" cx="{{ 60 + 52 * (angle | cos) }}" cy="{{ 58 - 52 * (angle | sin) }}"/>
+        </svg>
+        <p class="oras_time">{{ block.time }}</p>
+        <h3 class="oras_name" id="oras-{{ block.id }}">{{ block.name }}</h3>
+        <p class="oras_line">{{ block.line }}</p>
+      </header>
+
+      <div class="oras_body">
+        {% for cat in menu %}{% if cat.id in block.cats %}
+        <div class="group" data-soft>
+          <h4 class="group_ttl">{{ cat.name }}</h4>
+          <p class="group_note">{{ cat.note }}</p>
+          <ul class="items">
+            {% for item in cat.items %}
+            <li class="item">
+              <p class="item_name">{{ item.name }}{% if item.bida %} <span class="item_fav">paborito</span>{% endif %}</p>
+              <p class="item_price">{{ item.price | peso }}</p>
+              <p class="item_desc">{{ item.desc }}</p>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}{% endfor %}
+
+        {% if block.kakanin %}
+        <div class="group" data-soft>
+          <h4 class="group_ttl">Kakanin</h4>
+          <ul class="treats">
+            {% for k in kakanin %}
+            <li class="treat">
+              <img class="treat_img" src="{{ k.image }}" alt="" width="1200" height="900" loading="lazy">
+              <p class="treat_name">{{ k.name }}</p>
+              <p class="treat_meta">{{ k.price | peso }} · bagay sa {{ k.pair }}</p>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+  {% endfor %}
+</section>
+
+
+{# ============ GABI (alfresco) ============ #}
+<section class="gabi" id="gabi" aria-labelledby="gabi-title">
+  <div class="lights" aria-hidden="true">
+    <svg class="lights_wire" viewBox="0 0 1000 80" preserveAspectRatio="none"><path d="M0 10Q250 80 500 30T1000 20" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    {% for i in range(0, 14) %}<span class="bulb" style="--i: {{ i }}"></span>{% endfor %}
+  </div>
+
+  <div class="inner gabi_grid">
+    <div class="gabi_copy">
+      <p class="oras_time">6:00 PM hanggang 9:00 PM</p>
+      <h2 class="ttl" id="gabi-title" data-soft>Pagdilim, <em>dine tayo sa labas.</em></h2>
+      <p class="lead" data-soft>Ang alfresco namin ay ang mismong kanto — mga mesa sa ilalim ng puno, ilaw na bumbilya, at hanging presko pagkatapos ng mainit na araw. Pagod ka ga? Dine ka magpahinga.</p>
+      <ul class="gabi_list">
+        {% for g in gabi %}
+        <li data-soft><b>{{ g.title }}</b>{{ g.text }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <figure class="gabi_photo" data-soft>
+      <img src="/images/placeholder.svg" alt="Alfresco na mga mesa sa ilalim ng puno, may string lights" width="1200" height="900" loading="lazy">
+      <figcaption>ganire ang kanto pagsapit ng alas-siyete</figcaption>
+    </figure>
+  </div>
+</section>
+
+
+{# ============ PUMARINE (visit) ============ #}
+<section class="pumarine" id="pumarine" aria-labelledby="pumarine-title">
+  <div class="inner pumarine_grid">
+    <div class="pumarine_copy">
+      <p class="note" data-soft>pumarine ka</p>
+      <h2 class="ttl" id="pumarine-title" data-soft>Parine na! <em>Nandine laang kami sa kanto.</em></h2>
+      <p class="lead" data-soft>Walang reservation-reservation dine. Dumaan ka laang — may upuan, may kape, may kwentuhan. Nasa Poblacion laang kami, madaling hanapin.</p>
+
+      <dl class="facts" data-soft>
+        <div><dt>Saan ga?</dt><dd>{% for line in site.address %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>
+        {% for h in site.hours %}<div><dt>{{ h.days }}</dt><dd>{{ h.time }}</dd></div>{% endfor %}
+        <div><dt>Tawag</dt><dd><a href="tel:{{ site.phone | replace(' ', '') }}">{{ site.phone }}</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
+      </dl>
+
+      <a class="btn" href="{{ site.mapUrl }}" target="_blank" rel="noopener" data-soft>
+        <span>Ituro ang daan</span>{{ icons.icon("arrow") }}<span class="sr-only">(bubukas sa bagong tab)</span>
+      </a>
+    </div>
+
+    <figure class="mapa" data-soft>
+      <svg viewBox="0 0 520 440" role="img" aria-labelledby="mapa-title">
+        <title id="mapa-title">Iginuhit na mapa: ang Parine ay nasa kanto ng Kalye Rizal, katapat ng panaderya at malapit sa plaza at simbahan</title>
+        <rect width="520" height="440" rx="28" fill="#E6EBDD"/>
+        <g fill="none" stroke="#FBF4E8" stroke-linecap="round">
+          <path d="M-10 250H530" stroke-width="34"/>
+          <path d="M300 -10V450" stroke-width="30"/>
+          <path d="M80 -10C110 120 60 200 90 450" stroke-width="18"/>
+        </g>
+        <g fill="none" stroke="#B99B6B" stroke-width="2" stroke-dasharray="10 10" stroke-linecap="round">
+          <path d="M-10 250H530"/><path d="M300 -10V450"/>
+        </g>
+        <g fill="#698269">
+          <circle cx="420" cy="90" r="22"/><circle cx="450" cy="120" r="18"/><circle cx="395" cy="125" r="16"/>
+          <circle cx="170" cy="360" r="18"/><circle cx="200" cy="385" r="14"/>
+        </g>
+        <g fill="#FBF4E8" stroke="#3B2F27" stroke-width="2.5" stroke-linejoin="round">
+          <rect x="140" y="70" width="110" height="90" rx="10"/>
+          <path d="M378 330h80v60h-80z"/><path d="M372 330l46-30 46 30z"/>
+          <rect x="330" y="160" width="70" height="56" rx="8"/>
+        </g>
+        <g font-family="Caveat, cursive" font-weight="700" fill="#3B2F27" text-anchor="middle">
+          <text x="195" y="122" font-size="24">Plaza</text>
+          <text x="418" y="372" font-size="22">Simbahan</text>
+          <text x="365" y="194" font-size="18">Panaderya</text>
+          <text x="140" y="240" font-size="22" transform="rotate(0)">Kalye Rizal</text>
+        </g>
+        <g class="mapa_pin">
+          <path d="M262 290c0-22 36-22 36 0 0 18-18 34-18 34s-18-16-18-34z" fill="#AA5656" stroke="#3B2F27" stroke-width="2.5"/>
+          <circle cx="280" cy="290" r="7" fill="#FBF4E8"/>
+        </g>
+        <g font-family="Young Serif, Georgia, serif" text-anchor="middle">
+          <rect x="216" y="334" width="128" height="40" rx="20" fill="#3B2F27"/>
+          <text x="280" y="361" font-size="20" fill="#F8EEDF">parine ♡</text>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</section>

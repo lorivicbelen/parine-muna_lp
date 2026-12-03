@@ -1,0 +1,87 @@
+{
+  "name": "Parine",
+  "tagline": "Kapehan sa Batangas",
+  "description": "Parine — maliit na kapehan sa tahimik na kanto ng Batangas. Barako, sago't gulaman, ube at pandan, tsaa (hindi milktea, ha!), pandesal at kakanin. Parine na't ta' magkape!",
+  "lang": "fil",
+  "url": "https://example.com",
+  "nav": [
+    {
+      "label": "Kwento",
+      "url": "#kwento"
+    },
+    {
+      "label": "Menu",
+      "url": "#menu"
+    },
+    {
+      "label": "Gabi",
+      "url": "#gabi"
+    },
+    {
+      "label": "Pumarine ka",
+      "url": "#pumarine"
+    }
+  ],
+  "dock": [
+    {
+      "label": "Simula",
+      "url": "#simula",
+      "icon": "home"
+    },
+    {
+      "label": "Kwento",
+      "url": "#kwento",
+      "icon": "book"
+    },
+    {
+      "label": "Menu",
+      "url": "#menu",
+      "icon": "cup"
+    },
+    {
+      "label": "Gabi",
+      "url": "#gabi",
+      "icon": "moon"
+    },
+    {
+      "label": "Pumarine",
+      "url": "#pumarine",
+      "icon": "pin"
+    }
+  ],
+  "address": [
+    "Blg. 12 Kalye Rizal, Poblacion",
+    "Lungsod ng Batangas, 4200"
+  ],
+  "mapUrl": "https://maps.google.com/?q=Batangas+City",
+  "phone": "+63 917 000 0000",
+  "email": "hello@parine.example",
+  "hours": [
+    {
+      "days": "Lunes – Biyernes",
+      "time": "6:00 AM – 9:00 PM"
+    },
+    {
+      "days": "Sabado – Linggo",
+      "time": "6:00 AM – 10:00 PM"
+    }
+  ],
+  "socials": [
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/"
+    },
+    {
+      "label": "TikTok",
+      "url": "https://www.tiktok.com/"
+    }
+  ],
+  "cta": {
+    "label": "Pumarine ka",
+    "url": "#pumarine"
+  }
+}

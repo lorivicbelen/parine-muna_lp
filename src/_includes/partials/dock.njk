@@ -1,0 +1,14 @@
+{% import "partials/icons.njk" as icons %}
+{# Floating bottom bar — main navigation once you scroll, and on phones #}
+<nav class="dock" aria-label="Mga bahagi ng page">
+  <ul class="dock_list">
+    {% for item in site.dock %}
+      <li>
+        <a class="dock_link" href="{{ item.url }}">
+          {{ icons.icon(item.icon) }}
+          <span class="dock_label">{{ item.label }}</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</nav>

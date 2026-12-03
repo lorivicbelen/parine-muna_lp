@@ -1,0 +1,140 @@
+[
+  {
+    "id": "kape",
+    "name": "Kape",
+    "note": "Barako mula sa Lipa — matapang, mabango, totoong Batangueño. Gay'on nga!",
+    "items": [
+      {
+        "name": "Kapeng Barako",
+        "desc": "Itim, matapang, may kasamang panutsa",
+        "price": 95,
+        "bida": true
+      },
+      {
+        "name": "Barako con Leche",
+        "desc": "Barako at gatas, mainit o malamig",
+        "price": 130
+      },
+      {
+        "name": "Ube Latte",
+        "desc": "Espresso, ube halaya, gatas",
+        "price": 160,
+        "bida": true
+      },
+      {
+        "name": "Pandan Latte",
+        "desc": "Espresso, pandan syrup, gata",
+        "price": 155
+      },
+      {
+        "name": "Muscovado Cold Brew",
+        "desc": "Pinalamig nang 18 oras, muscovado",
+        "price": 150
+      },
+      {
+        "name": "Sikwate",
+        "desc": "Tablea ng Batangas, makapal at mainit",
+        "price": 120
+      }
+    ]
+  },
+  {
+    "id": "palamig",
+    "name": "Palamig",
+    "note": "Pamatid-uhaw sa tanghaling tapat. Ala eh, ang presko!",
+    "items": [
+      {
+        "name": "Sago't Gulaman",
+        "desc": "Arnibal na muscovado, sago, gulaman",
+        "price": 85,
+        "bida": true
+      },
+      {
+        "name": "Buko Pandan Gulaman",
+        "desc": "Buko, pandan, gata, gulaman",
+        "price": 110
+      },
+      {
+        "name": "Ube Gulaman",
+        "desc": "Ube, gatas, gulaman na kulay-ube",
+        "price": 110
+      },
+      {
+        "name": "Kalamansi Gulaman",
+        "desc": "Kalamansi, pulot-pukyutan, yelo",
+        "price": 90
+      },
+      {
+        "name": "Kape't Gulaman",
+        "desc": "Barako na may gulaman at gatas",
+        "price": 125
+      }
+    ]
+  },
+  {
+    "id": "tsaa",
+    "name": "Tsaa",
+    "note": "Tsaa na tsaa ire — hindi milktea, ha! Mainit, mabango, payapa.",
+    "items": [
+      {
+        "name": "Gumamela",
+        "desc": "Hibiscus — maasim-asim, mapula, presko",
+        "price": 110,
+        "bida": true
+      },
+      {
+        "name": "Chamomile",
+        "desc": "Para sa mahinahong hapon",
+        "price": 110
+      },
+      {
+        "name": "Salabat",
+        "desc": "Luya at muscovado, pampainit ng lalamunan",
+        "price": 90
+      },
+      {
+        "name": "Tanglad at Pandan",
+        "desc": "Lemongrass at pandan, mainit o malamig",
+        "price": 100
+      },
+      {
+        "name": "Kalamansi at Pulot",
+        "desc": "Kalamansi, honey, mainit na tubig",
+        "price": 95
+      }
+    ]
+  },
+  {
+    "id": "tinapay",
+    "name": "Tinapay",
+    "note": "Mainit pa ang pandesal pagsapit ng alas-sais. Parine na't maubusan ka!",
+    "items": [
+      {
+        "name": "Pandesal (3 piraso)",
+        "desc": "Bagong luto, may palamang mantikilya",
+        "price": 45
+      },
+      {
+        "name": "Pandesal at Kesong Puti",
+        "desc": "Kesong puti ng Batangas",
+        "price": 85,
+        "bida": true
+      },
+      {
+        "name": "Ube Cheese Pandesal",
+        "desc": "Ube halaya at keso sa loob",
+        "price": 65
+      },
+      {
+        "name": "Ensaymada",
+        "desc": "Mantikilya, asukal, ginadgad na keso",
+        "price": 75
+      },
+      {
+        "name": "Spanish Bread",
+        "desc": "Matamis na palaman, malambot",
+        "price": 40
+      }
+    ]
+  }
+]

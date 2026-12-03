@@ -1,0 +1,8 @@
+[
+  { "id": "bibingka", "name": "Bibingka", "desc": "Niluto sa dahon ng saging sa uling — may itlog na maalat at kesong puti sa ibabaw.", "price": 95, "pair": "Kapeng Barako", "image": "/images/placeholder.svg" },
+  { "id": "suman", "name": "Suman sa Lihiya", "desc": "Malagkit na binalot sa dahon. Isawsaw sa latik at asukal.", "price": 60, "pair": "Sikwate", "image": "/images/placeholder.svg" },
+  { "id": "sapin", "name": "Sapin-Sapin", "desc": "Patong-patong na ube, langka at gata — makulay, malambot, matamis.", "price": 70, "pair": "Salabat", "image": "/images/placeholder.svg" },
+  { "id": "kutsinta", "name": "Kutsinta at Puto", "desc": "Magkapatid sa bilao — kutsintang may niyog, putong may keso.", "price": 65, "pair": "Sago't Gulaman", "image": "/images/placeholder.svg" },
+  { "id": "biko", "name": "Biko", "desc": "Malagkit, gata at muscovado, may latik sa ibabaw. Parang pista.", "price": 70, "pair": "Gumamela", "image": "/images/placeholder.svg" },
+  { "id": "panutsa", "name": "Panutsa", "desc": "Mani at panutsa — ang pasalubong ng Batangas. Malutong, matamis.", "price": 50, "pair": "Barako con Leche", "image": "/images/placeholder.svg" }
+]
